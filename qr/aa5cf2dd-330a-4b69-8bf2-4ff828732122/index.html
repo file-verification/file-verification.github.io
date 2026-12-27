@@ -1,1 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>QR Code Verified | Jubail Medicare Company</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202938;
+      --muted: #687385;
+      --line: #e7ebf0;
+      --green: #16834b;
+      --green-bg: #eaf7ef;
+      --blue: #1769d2;
+      --page: #f5f7fa;
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 48px 18px;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: min(100%, 680px);
+      margin: 0 auto;
+    }
+
+    .card {
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #e9edf2;
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(25, 39, 58, .055);
+    }
+
+    .content { padding: 34px 36px 30px; }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 25px;
+    }
+
+    .check {
+      display: grid;
+      place-items: center;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .check svg { width: 22px; height: 22px; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(23px, 4vw, 28px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -.55px;
+    }
+
+    .generated {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    h2 {
+      margin: 30px 0 13px;
+      font-size: 16px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .details {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .details tr { border-bottom: 1px solid var(--line); }
+
+    .details th,
+    .details td {
+      padding: 15px 12px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .details th {
+      width: 35%;
+      padding-left: 0;
+      color: #5f6b7b;
+      font-weight: 600;
+    }
+
+    .details td {
+      padding-right: 0;
+      color: var(--ink);
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .download-wrap { padding-top: 25px; }
+
+    .download {
+      display: inline-flex;
+      min-height: 43px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 17px;
+      border: 1px solid #d7e5f8;
+      border-radius: 7px;
+      background: #f3f8ff;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .18s ease, border-color .18s ease;
+    }
+
+    .download:hover {
+      background: #e8f1ff;
+      border-color: #b9d2f4;
+    }
+
+    .download svg { width: 17px; height: 17px; }
+
+    .footer {
+      padding: 15px 36px;
+      border-top: 1px solid var(--line);
+      color: #8a94a3;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 22px 12px; }
+      .content { padding: 27px 21px 24px; }
+      .footer { padding: 14px 21px; }
+      .details th, .details td { padding-top: 13px; padding-bottom: 13px; }
+      .details th { width: 39%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="page-title">
+      <div class="content">
+        <div class="status">
+          <span class="check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div>
+            <h1 id="page-title">QR Code Verified</h1>
+            <p class="generated">Generated on: 25-Nov-2026 14-52-23</p>
+          </div>
+        </div>
+
+        <h2>Information stored in the QR:</h2>
+
+        <table class="details">
+          <tbody>
+            <tr>
+              <th scope="row">Clinic</th>
+              <td>JUBAIL MEDICARE COMPANY</td>
+            </tr>
+            <tr>
+              <th scope="row">Patient ID</th>
+              <td>1664982</td>
+            </tr>
+            <tr>
+              <th scope="row">Patient Name</th>
+              <td>MD MAHIN MONDOL</td>
+            </tr>
+            <tr>
+              <th scope="row">Age</th>
+              <td>22 Y(s), 11 M(s), 22 D(s)</td>
+            </tr>
+            <tr>
+              <th scope="row">Gender</th>
+              <td>Male</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="download-wrap">
+          <!-- Replace # with the actual report/document URL to enable downloading. -->
+          <a class="download" href="#" aria-label="Download File"
+             onclick="if (this.getAttribute('href') === '#') { event.preventDefault(); alert('Add the report file URL to the download link first.'); }">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3.75v10.5m0 0 4-4m-4 4-4-4M4.75 16.5v2.25c0 .83.67 1.5 1.5 1.5h11.5c.83 0 1.5-.67 1.5-1.5V16.5"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round"/>
+            </svg>
+            Download File
+          </a>
+        </div>
+      </div>
+
+      <footer class="footer">
+        QR verification information
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
