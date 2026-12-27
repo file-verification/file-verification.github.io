@@ -193,9 +193,10 @@
         </table>
 
         <div class="download-wrap">
-          <!-- Add the real report URL to href when the file is available. -->
-          <a class="download" href="https://files.catbox.moe/g1gdii.pdf" aria-label="Download File"
-             onclick="if (this.getAttribute('href') === '#') { event.preventDefault(); alert('The report file is not configured yet.'); }">
+          <a class="download" id="download-pdf"
+             href="https://files.catbox.moe/g1gdii.pdf"
+             download="medical-report.pdf"
+             aria-label="Download File">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 3.75v10.5m0 0 4-4m-4 4-4-4M4.75 16.5v2.25c0 .83.67 1.5 1.5 1.5h11.5c.83 0 1.5-.67 1.5-1.5V16.5"
                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -207,5 +208,51 @@
       </div>
     </section>
   </main>
+
+  <script>
+    // Fetch the cross-origin PDF as a Blob so the browser can save it directly.
+    // If the host blocks cross-origin fetching, fall back to opening the direct PDF URL.
+    document.getElementById("download-pdf").addEventListener("click", async function (event) {
+      event.preventDefault();
+
+      const link = this;
+      const fileUrl = link.href;
+      const originalLabel = link.innerHTML;
+
+      link.style.pointerEvents = "none";
+      link.setAttribute("aria-busy", "true");
+      link.lastChild.textContent = " Preparing download...";
+
+      try {
+        const response = await fetch(fileUrl, { mode: "cors" });
+        if (!response.ok) throw new Error("PDF download failed");
+
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const temporaryLink = document.createElement("a");
+
+        temporaryLink.href = blobUrl;
+        temporaryLink.download = "medical-report.pdf";
+        document.body.appendChild(temporaryLink);
+        temporaryLink.click();
+        temporaryLink.remove();
+
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+      } catch (error) {
+        // Direct fallback; the PDF host may display the file if it disallows downloads.
+        const fallbackLink = document.createElement("a");
+        fallbackLink.href = fileUrl;
+        fallbackLink.download = "medical-report.pdf";
+        fallbackLink.rel = "noopener";
+        document.body.appendChild(fallbackLink);
+        fallbackLink.click();
+        fallbackLink.remove();
+      } finally {
+        link.innerHTML = originalLabel;
+        link.style.pointerEvents = "";
+        link.removeAttribute("aria-busy");
+      }
+    });
+  </script>
 </body>
 </html>
