@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f7fa">
+  <meta name="theme-color" content="#f5f6f8">
   <title>QR Code Verified | Jubail Medicare Company</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #202938;
-      --muted: #687385;
-      --line: #e7ebf0;
-      --green: #16834b;
-      --green-bg: #eaf7ef;
-      --blue: #1769d2;
-      --page: #f5f7fa;
+      --ink: #171717;
+      --muted: #606060;
+      --line: #d8d8d8;
+      --green: #2da653;
+      --blue: #087cf0;
+      --page: #f5f6f8;
     }
 
     * { box-sizing: border-box; }
@@ -22,7 +21,10 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 48px 18px;
+      min-height: 100svh;
+      padding: 24px 0;
+      display: grid;
+      place-items: center;
       background: var(--page);
       color: var(--ink);
       font-family: Arial, Helvetica, sans-serif;
@@ -30,46 +32,31 @@
     }
 
     .page {
-      width: min(100%, 680px);
+      width: min(100%, 760px);
       margin: 0 auto;
     }
 
     .card {
       overflow: hidden;
+      width: 100%;
       background: #fff;
-      border: 1px solid #e9edf2;
+      border: 0;
       border-radius: 12px;
-      box-shadow: 0 8px 28px rgba(25, 39, 58, .055);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .09);
     }
 
-    .content { padding: 34px 36px 30px; }
-
-    .status {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      margin-bottom: 25px;
+    .content {
+      padding: 46px 28px 30px;
+      text-align: center;
     }
-
-    .check {
-      display: grid;
-      place-items: center;
-      flex: 0 0 42px;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      color: var(--green);
-      background: var(--green-bg);
-    }
-
-    .check svg { width: 22px; height: 22px; }
 
     h1 {
       margin: 0;
+      color: var(--green);
       font-size: clamp(23px, 4vw, 28px);
-      line-height: 1.2;
+      line-height: 1.25;
       font-weight: 700;
-      letter-spacing: -.55px;
+      letter-spacing: -.35px;
     }
 
     .generated {
@@ -80,7 +67,7 @@
     }
 
     h2 {
-      margin: 30px 0 13px;
+      margin: 25px 0 18px;
       font-size: 16px;
       line-height: 1.4;
       font-weight: 700;
@@ -89,74 +76,85 @@
     .details {
       width: 100%;
       border-collapse: collapse;
-      border-top: 1px solid var(--line);
+      table-layout: fixed;
       font-size: 14px;
+      text-align: left;
     }
 
     .details tr { border-bottom: 1px solid var(--line); }
 
     .details th,
     .details td {
-      padding: 15px 12px;
-      text-align: left;
-      vertical-align: top;
+      padding: 9px 10px;
+      vertical-align: middle;
       line-height: 1.45;
-    }
-
-    .details th {
-      width: 35%;
-      padding-left: 0;
-      color: #5f6b7b;
-      font-weight: 600;
-    }
-
-    .details td {
-      padding-right: 0;
-      color: var(--ink);
-      font-weight: 500;
       overflow-wrap: anywhere;
     }
 
-    .download-wrap { padding-top: 25px; }
+    .details th {
+      width: 34%;
+      background: #f0f0f0;
+      color: #111;
+      font-weight: 700;
+    }
+
+    .details td {
+      padding-left: 12px;
+      color: #171717;
+      font-weight: 400;
+    }
+
+    .download-wrap {
+      display: flex;
+      justify-content: center;
+      padding-top: 24px;
+    }
 
     .download {
       display: inline-flex;
-      min-height: 43px;
+      min-height: 42px;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      padding: 0 17px;
-      border: 1px solid #d7e5f8;
-      border-radius: 7px;
-      background: #f3f8ff;
-      color: var(--blue);
-      font-size: 14px;
-      font-weight: 600;
+      padding: 0 19px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 400;
       text-decoration: none;
-      transition: background .18s ease, border-color .18s ease;
+      transition: background .18s ease, transform .18s ease;
     }
 
-    .download:hover {
-      background: #e8f1ff;
-      border-color: #b9d2f4;
+    .download:hover { background: #066bd0; }
+    .download:active { transform: translateY(1px); }
+    .download:focus-visible {
+      outline: 3px solid rgba(8, 124, 240, .3);
+      outline-offset: 3px;
     }
-
     .download svg { width: 17px; height: 17px; }
 
-    .footer {
-      padding: 15px 36px;
-      border-top: 1px solid var(--line);
-      color: #8a94a3;
-      font-size: 12px;
-      line-height: 1.5;
+    @media (min-width: 600px) {
+      .content { padding: 64px 54px 46px; }
+      h1 { font-size: 32px; }
+      .generated { font-size: 17px; }
+      h2 { margin-top: 30px; font-size: 20px; }
+      .details { font-size: 17px; }
+      .details th, .details td { padding: 12px 14px; }
+      .details td { padding-left: 18px; }
+      .download { min-height: 48px; padding: 0 24px; font-size: 18px; }
     }
 
-    @media (max-width: 520px) {
-      body { padding: 22px 12px; }
-      .content { padding: 27px 21px 24px; }
-      .footer { padding: 14px 21px; }
-      .details th, .details td { padding-top: 13px; padding-bottom: 13px; }
-      .details th { width: 39%; }
+    @media (max-width: 360px) {
+      .content { padding: 38px 16px 26px; }
+      .details { font-size: 13px; }
+      .details th, .details td { padding: 9px 8px; }
+      .details td { padding-left: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .download { transition: none; }
     }
   </style>
 </head>
@@ -164,18 +162,8 @@
   <main class="page">
     <section class="card" aria-labelledby="page-title">
       <div class="content">
-        <div class="status">
-          <span class="check" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="m5 12.5 4.2 4.2L19.5 6.8" stroke="currentColor"
-                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <div>
-            <h1 id="page-title">QR Code Verified</h1>
-            <p class="generated">Generated on: 25-Nov-2026 14-52-23</p>
-          </div>
-        </div>
+        <h1 id="page-title">QR Code Verified</h1>
+        <p class="generated">Generated on: 25-Nov-2026 14-52-23</p>
 
         <h2>Information stored in the QR:</h2>
 
@@ -205,9 +193,9 @@
         </table>
 
         <div class="download-wrap">
-          <!-- Replace # with the actual report/document URL to enable downloading. -->
+          <!-- Add the real report URL to href when the file is available. -->
           <a class="download" href="#" aria-label="Download File"
-             onclick="if (this.getAttribute('href') === '#') { event.preventDefault(); alert('Add the report file URL to the download link first.'); }">
+             onclick="if (this.getAttribute('href') === '#') { event.preventDefault(); alert('The report file is not configured yet.'); }">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 3.75v10.5m0 0 4-4m-4 4-4-4M4.75 16.5v2.25c0 .83.67 1.5 1.5 1.5h11.5c.83 0 1.5-.67 1.5-1.5V16.5"
                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -217,10 +205,6 @@
           </a>
         </div>
       </div>
-
-      <footer class="footer">
-        QR verification information
-      </footer>
     </section>
   </main>
 </body>
